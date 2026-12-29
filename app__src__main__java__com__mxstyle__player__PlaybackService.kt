@@ -1,12 +1,17 @@
 package com.mxstyle.player
 
+import android.net.Uri
 import androidx.media3.common.AudioAttributes
 import androidx.media3.common.C
+import androidx.media3.common.MediaItem
+import androidx.media3.common.MimeTypes
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.session.MediaSession
 import androidx.media3.session.MediaSessionService
+import com.google.common.util.concurrent.Futures
+import com.google.common.util.concurrent.ListenableFuture
 
-/// Owns the player, so audio (and video's sound) keeps playing when the screen is off or the app is in the background.
+/** Owns the player, so sound keeps playing when the app is in the background. */
 class PlaybackService : MediaSessionService() {
     private var session: MediaSession? = null
 
@@ -22,7 +27,35 @@ class PlaybackService : MediaSessionService() {
             )
             .setHandleAudioBecomingNoisy(true)
             .build()
-        session = MediaSession.Builder(this, player).build()
+        session = MediaSession.Builder(this, player).setCallback(Restore()).build()
+    }
+
+    /** Controllers send the address in requestMetadata; rebuild the playable item here. */
+    private class Restore : MediaSession.Callback {
+        override fun onAddMediaItems(
+            mediaSession: MediaSession,
+            controller: MediaSession.ControllerInfo,
+            mediaItems: MutableList<MediaItem>,
+        ): ListenableFuture<MutableList<MediaItem>> {
+            val ready = mediaItems.map { item ->
+                val builder = item.buildUpon().setUri(item.requestMetadata.mediaUri)
+                val sub = item.requestMetadata.extras?.getString("subtitle")
+                if (sub != null) {
+                    val mime = if (item.requestMetadata.extras?.getBoolean("vtt") == true)
+                        MimeTypes.TEXT_VTT else MimeTypes.APPLICATION_SUBRIP
+                    builder.setSubtitleConfigurations(
+                        listOf(
+                            MediaItem.SubtitleConfiguration.Builder(Uri.parse(sub))
+                                .setMimeType(mime)
+                                .setSelectionFlags(C.SELECTION_FLAG_DEFAULT)
+                                .build()
+                        )
+                    )
+                }
+                builder.build()
+            }.toMutableList()
+            return Futures.immediateFuture(ready)
+        }
     }
 
     override fun onGetSession(controllerInfo: MediaSession.ControllerInfo): MediaSession? = session

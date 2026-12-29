@@ -2,12 +2,10 @@
 
 A dark, flat-structure Android video and audio player, inspired by MX Player.
 
-- Plays video and audio files (picked with the system file picker).
-- Keeps playing in the background, with a media notification.
-- Mini screen (picture-in-picture) for video.
-- Dark theme, built with Media3 ExoPlayer and Jetpack Compose.
-- Library screen with All / Video / Audio tabs, list and grid views, search, and sort by date or title (oldest or newest).
-- Per-item menu (play, remove from list), mini player bar, and a video preview when a video is playing.
+- Folder library with automatic scan, thumbnails, new badges, list and grid views, search and sort.
+- Full-screen player: swipe to seek, brightness and volume gestures, double tap, lock, speed, screen size, rotate, mini screen, SRT/VTT subtitles, resume.
+- Music section: tracks, playlists, albums, artists, folders, shuffle, background play.
+- Private folder with PIN (hides items in this app only, no encryption), network stream links, light and dark themes.
 
 ## Build
 
@@ -27,7 +25,6 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - uses: android-actions/setup-android@v3
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
@@ -42,4 +39,4 @@ jobs:
 
 ## Not yet included
 
-Subtitles, gesture controls (brightness and volume by swiping), network streams, folder browsing, private folder, and opening files from other apps.
+Equalizer, file transfer, local network and cloud drive, opening files from other apps.
