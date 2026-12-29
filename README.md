@@ -6,6 +6,8 @@ A dark, flat-structure Android video and audio player, inspired by MX Player.
 - Keeps playing in the background, with a media notification.
 - Mini screen (picture-in-picture) for video.
 - Dark theme, built with Media3 ExoPlayer and Jetpack Compose.
+- Library screen with All / Video / Audio tabs, list and grid views, search, and sort by date or title (oldest or newest).
+- Per-item menu (play, remove from list), mini player bar, and a video preview when a video is playing.
 
 ## Build
 
@@ -40,4 +42,4 @@ jobs:
 
 ## Not yet included
 
-Subtitles, gesture controls (brightness and volume by swiping), network streams, and opening files from other apps.
+Subtitles, gesture controls (brightness and volume by swiping), network streams, folder browsing, private folder, and opening files from other apps.
